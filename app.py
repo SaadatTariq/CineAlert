@@ -160,7 +160,7 @@ def handle_alerts():
         conn.close()
         return jsonify(alerts)
 
-    if request.method == "POST":
+    elif request.method == "POST":
         data = request.json
         cursor.execute('''
             INSERT INTO alerts (location_id, location_name, movie_id, movie_name, show_date, hall, show_time)
@@ -175,12 +175,15 @@ def handle_alerts():
         )
         return jsonify({"success": True, "id": alert_id})
 
-    if request.method == "DELETE":
+    elif request.method == "DELETE":
         alert_id = request.args.get("id")
         cursor.execute("DELETE FROM alerts WHERE id = ?", (alert_id,))
         conn.commit()
         conn.close()
         return jsonify({"success": True})
+
+    # Fallback return so Pyright / Pylance knows it never returns None
+    return jsonify({"error": "Invalid method"}), 400
 
 @app.route("/api/get-shows", methods=["POST"])
 def get_shows():
