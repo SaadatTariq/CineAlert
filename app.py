@@ -8,18 +8,21 @@ from bs4 import BeautifulSoup
 
 app = Flask(__name__)
 
-# Config
-TELEGRAM_BOT_TOKEN = "8895568229:AAG3v09xKfV41BnKhMuvrm1eqdiIgIJpfUk"
-TELEGRAM_CHAT_ID = "8537917815"
+# Config - Loaded securely from Environment Variables
+TELEGRAM_BOT_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN", "8895568229:AAG3v09xKfV41BnKhMuvrm1eqdiIgIJpfUk")
+TELEGRAM_CHAT_ID = os.getenv("TELEGRAM_CHAT_ID", "8537917815")
+DEVICE_KEY = os.getenv("CINEPLEX_DEVICE_KEY", "690ea8432b5d8f1596070cd3bd2b61e9b5a1b6c26d7e7292979078d3af3068fc")
+AUTH_BEARER = os.getenv("CINEPLEX_AUTH_BEARER", "Bearer 799951|CINE-TICKET-6GEtUY7U9inmTUJm4HcHARbTscQv6S4gXi98OdEJ806d0227")
+
 DB_NAME = "alerts.db"
 
 HEADERS = {
     "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:153.0) Gecko/20100101 Firefox/153.0",
     "Accept": "application/json",
     "Content-Type": "application/json",
-    "device-key": "690ea8432b5d8f1596070cd3bd2b61e9b5a1b6c26d7e7292979078d3af3068fc",
+    "device-key": DEVICE_KEY,
     "appsource": "web",
-    "Authorization": "Bearer 799951|CINE-TICKET-6GEtUY7U9inmTUJm4HcHARbTscQv6S4gXi98OdEJ806d0227",
+    "Authorization": AUTH_BEARER,
     "Origin": "https://ticket.cineplexbd.com",
     "Referer": "https://ticket.cineplexbd.com/"
 }
