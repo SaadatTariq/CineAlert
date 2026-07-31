@@ -5,14 +5,18 @@ import requests
 from flask import Flask, render_template, request, jsonify
 from apscheduler.schedulers.background import BackgroundScheduler
 from bs4 import BeautifulSoup
+from dotenv import load_dotenv
+
+# Load variables from .env file into os.environ
+load_dotenv()
 
 app = Flask(__name__)
 
-# Config - Loaded securely from Environment Variables
-TELEGRAM_BOT_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN", "8895568229:AAG3v09xKfV41BnKhMuvrm1eqdiIgIJpfUk")
-TELEGRAM_CHAT_ID = os.getenv("TELEGRAM_CHAT_ID", "8537917815")
-DEVICE_KEY = os.getenv("CINEPLEX_DEVICE_KEY", "690ea8432b5d8f1596070cd3bd2b61e9b5a1b6c26d7e7292979078d3af3068fc")
-AUTH_BEARER = os.getenv("CINEPLEX_AUTH_BEARER", "Bearer 799951|CINE-TICKET-6GEtUY7U9inmTUJm4HcHARbTscQv6S4gXi98OdEJ806d0227")
+# Config - Strict retrieval from Environment Variables
+TELEGRAM_BOT_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN")
+TELEGRAM_CHAT_ID = os.getenv("TELEGRAM_CHAT_ID")
+DEVICE_KEY = os.getenv("CINEPLEX_DEVICE_KEY")
+AUTH_BEARER = os.getenv("CINEPLEX_AUTH_BEARER")
 
 DB_NAME = "alerts.db"
 
@@ -52,6 +56,10 @@ init_db()
 
 # --- TELEGRAM HELPER ---
 def send_telegram(message):
+    if not TELEGRAM_BOT_TOKEN or not TELEGRAM_CHAT_ID:
+        print("Telegram keys missing from environment!")
+        return
+
     url = f"https://api.telegram.org/bot{TELEGRAM_BOT_TOKEN}/sendMessage"
     payload = {"chat_id": TELEGRAM_CHAT_ID, "text": message, "parse_mode": "Markdown"}
     try:
